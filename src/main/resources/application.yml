@@ -1,0 +1,34 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: Dummy
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/e-commerce-application
+#    url: jdbc:mysql://host.docker.internal:3306/e-commerce-application
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  cache:
+    type: redis
+  data:
+    redis:
+      host: redis   # 👈 use the container name (since both are in app-net)
+      port: 6379
+
+jwt:
+  secret: mySuperSecureJwtSecretKeyForProject2025!
+  expiration: 900000
+  refresh-token-expiration: 1296000000
+
