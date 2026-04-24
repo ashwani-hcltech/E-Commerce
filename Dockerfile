@@ -1,12 +1,19 @@
-#Use a ligtweigt java image
-FROM openjdk:17-jdk-slim
+# Multi-stage Dockerfile: build the JAR with Maven, then run with a lightweight JRE
+FROM maven:3.9.4-eclipse-temurin-17 AS build
+WORKDIR /workspace
+# Copy everything and build
+COPY . /workspace
+RUN mvn -DskipTests package
 
-#Set working directory (optional but good practice)
+# Runtime image
+FROM eclipse-temurin:17-jre
 WORKDIR /app
+# Copy wait-for script
+COPY wait-for.sh /app/wait-for.sh
+RUN chmod +x /app/wait-for.sh
 
-#Copy the built jar from target - folder into the container
-COPY target/demo-0.0.1-SNAPSHOT.jar app.jar
-# Expose the port your Spring Boot app uses
+COPY --from=build /workspace/target/demo-0.0.1-SNAPSHOT.jar /app/app.jar
 EXPOSE 8081
-# Command to run the app
-ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Entrypoint: wait for Postgres then Kafka then start the app (each wait has a 60s timeout)
+ENTRYPOINT ["/app/wait-for.sh", "db", "5432", "60", "--", "/app/wait-for.sh", "kafka", "9092", "60", "--", "java", "-jar", "/app/app.jar"]

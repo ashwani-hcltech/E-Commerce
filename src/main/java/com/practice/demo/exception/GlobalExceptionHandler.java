@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
         ApiResponse<Object> response = new ApiResponse<>(
                 "Validation failed",
                 false,
-                validationErrors // This will go in the `data` field
+                validationErrors
         );
 
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);

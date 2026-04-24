@@ -4,6 +4,7 @@ package com.practice.demo.controller;
 import com.practice.demo.dto.OrderDetailDto;
 import com.practice.demo.service.OrderService;
 import com.practice.demo.utility.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/orders")
+@SecurityRequirement(name = "bearerAuth")
 public class OrderHistoryController {
 
     private final OrderService orderService;

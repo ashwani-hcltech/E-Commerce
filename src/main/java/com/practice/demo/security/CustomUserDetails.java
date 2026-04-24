@@ -10,6 +10,7 @@ import java.util.List;
 
 
 public class CustomUserDetails implements UserDetails {
+
     UserRegistrationEntity userRegistration;
     public CustomUserDetails(UserRegistrationEntity userRegistration){
 

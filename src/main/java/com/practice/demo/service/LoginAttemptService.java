@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class LoginAttemptService {
 
     private static final int MAX_ATTEMPTS = 3;
-    private static final long BLOCK_DURATION = 10 * 60 * 100; // 1 minutes in ms
+    private static final long BLOCK_DURATION = 10 * 60 * 100;
 
     private final Map<String, Integer> attemptsMap = new ConcurrentHashMap<>();
     private final Map<String, Long> blockTimeMap = new ConcurrentHashMap<>();

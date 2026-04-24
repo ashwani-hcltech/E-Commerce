@@ -1,16 +1,31 @@
 server:
   port: 8081
 
+logging:
+  level:
+    com.zaxxer.hikari: DEBUG
+    org.springframework.jdbc: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.hibernate.type.descriptor.jdbc.BasicBinder: TRACE
+
 spring:
   application:
-    name: Dummy
+    name: E-Commerce-Backend
 
   datasource:
-    url: jdbc:mysql://localhost:3306/e-commerce-application
-#    url: jdbc:mysql://host.docker.internal:3306/e-commerce-application
-    username: root
+    url: jdbc:postgresql://localhost:5432/E-Commerce
+    username: postgres
     password: admin
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      validation-timeout: 5000
+      pool-name: HikariPool-1
 
   jpa:
     hibernate:
@@ -19,13 +34,11 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.MySQL8Dialect
-  cache:
-    type: redis
-  data:
-    redis:
-      host: redis   # 👈 use the container name (since both are in app-net)
-      port: 6379
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
 
 jwt:
   secret: mySuperSecureJwtSecretKeyForProject2025!

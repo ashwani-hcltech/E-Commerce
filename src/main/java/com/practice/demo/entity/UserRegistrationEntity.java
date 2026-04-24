@@ -6,15 +6,6 @@ import java.time.LocalDateTime;
 import java.util.Set;
 
 @Entity
-@Table(
-        name = "UserRegistration",
-        indexes = {
-                @Index(name = "idx_user_email", columnList = "email") // ✅ index for faster search
-        },
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_user_email", columnNames = "email") // ✅ ensures unique email
-        }
-)
 public class UserRegistrationEntity {
 
     @Id

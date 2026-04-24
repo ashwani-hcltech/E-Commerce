@@ -10,6 +10,7 @@ import com.practice.demo.service.LoginAttemptService;
 import com.practice.demo.service.RefreshTokenService;
 import com.practice.demo.utility.ApiResponse;
 import com.practice.demo.utility.LoginResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +27,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/user/api/v1")
+@SecurityRequirement(name = "bearerAuth")
 public class AuthController {
 
     private final AuthService authService;

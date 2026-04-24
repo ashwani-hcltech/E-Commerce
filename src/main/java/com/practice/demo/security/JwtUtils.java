@@ -25,8 +25,6 @@ public class JwtUtils {
     @Value("${jwt.expiration}")
     private long EXPIRATION_TIME;
 
-//    private final SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
-
     private SecretKey getSigningKey() {
 
         return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));

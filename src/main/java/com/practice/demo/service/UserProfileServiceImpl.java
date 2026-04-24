@@ -6,13 +6,19 @@ import com.practice.demo.entity.UserRegistrationEntity;
 import com.practice.demo.repository.UserProfileRepository;
 import com.practice.demo.repository.UserRegistrationRepo;
 import org.modelmapper.ModelMapper;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Service
 public class UserProfileServiceImpl implements UserProfileService {
+
+    private static final Logger logger = LoggerFactory.getLogger(UserProfileServiceImpl.class);
 
     private final UserProfileRepository userProfileRepository;
     private final UserRegistrationRepo userRegistrationRepo;
@@ -28,6 +34,7 @@ public class UserProfileServiceImpl implements UserProfileService {
 
     @Override
     public UserProfileEntity userProfile(UserProfileDto profileDtoRequest, String userEmail) {
+        logger.info("Creating user profile for email={}, payload={}", userEmail, profileDtoRequest);
         UserRegistrationEntity user = userRegistrationRepo.findByEmail(userEmail)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + userEmail));
 
@@ -36,7 +43,17 @@ public class UserProfileServiceImpl implements UserProfileService {
         userProfile.setUser(user);
         userProfile.setUpdate(LocalDateTime.now());
 
-        return userProfileRepository.save(userProfile);
+        try {
+            UserProfileEntity saved = userProfileRepository.save(userProfile);
+            logger.info("User profile saved successfully for email={}, id={}", userEmail, saved.getId());
+            return saved;
+        } catch (DataAccessException dae) {
+            logger.error("Database error while saving user profile for email={}", userEmail, dae);
+            throw dae;
+        } catch (Exception e) {
+            logger.error("Unexpected error while saving user profile for email={}", userEmail, e);
+            throw e;
+        }
     }
 
     @Override
@@ -58,7 +75,17 @@ public class UserProfileServiceImpl implements UserProfileService {
 
         existingProfile.setUpdate(LocalDateTime.now());
 
-        return userProfileRepository.save(existingProfile);
+        try {
+            UserProfileEntity updated = userProfileRepository.save(existingProfile);
+            logger.info("User profile updated successfully for email={}, id={}", userEmail, updated.getId());
+            return updated;
+        } catch (DataAccessException dae) {
+            logger.error("Database error while updating user profile for email={}", userEmail, dae);
+            throw dae;
+        } catch (Exception e) {
+            logger.error("Unexpected error while updating user profile for email={}", userEmail, e);
+            throw e;
+        }
     }
 
     @Override

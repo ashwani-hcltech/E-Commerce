@@ -3,6 +3,7 @@ package com.practice.demo.controller;
 import com.practice.demo.utility.ApiResponse;
 import com.practice.demo.entity.ProductsEntity;
 import com.practice.demo.service.ProductService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -20,6 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("products/api/v1")
+@SecurityRequirement(name = "bearerAuth")
 public class ProductController {
 
     private final ProductService productsService;

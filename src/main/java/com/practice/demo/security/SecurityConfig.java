@@ -37,6 +37,11 @@ public class SecurityConfig {
                 .cors(cors -> cors.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "swagger-ui.html"
+                        ).permitAll()
+                        .requestMatchers(
                                 "/user/api/v1/register",
                                 "/user/api/v1/login",
                                 "/user/api/v1/refresh")
@@ -57,7 +62,7 @@ public class SecurityConfig {
     @Bean
     public AuthenticationProvider daoAuthProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-        authProvider.setUserDetailsService(userDetailsService); // Correct usage
+        authProvider.setUserDetailsService(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
     }

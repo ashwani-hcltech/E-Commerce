@@ -3,11 +3,14 @@ package com.practice.demo.entity;
 
 import jakarta.persistence.*;
 
+
+import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import jakarta.persistence.Lob;
+import org.hibernate.annotations.JdbcTypeCode;
 
 @Entity
-@Table(name = "UserProfile")
 public class UserProfileEntity {
 
     @Id
@@ -21,8 +24,15 @@ public class UserProfileEntity {
     private String gender;
     private LocalDateTime updateAt;
 
+    // Map as a LOB and explicitly request bytea column for PostgreSQL.
+    // Combined with 'hibernate.jdbc.lob.non_contextual_creation=true' this maps as bytea and avoids OID.
+
+//    @Lob
+//    @Column(name = "profile_image", columnDefinition = "bytea")
+
     @Lob
-    @Column(name = "profile_image", columnDefinition = "LONGBLOB")
+    @JdbcTypeCode(Types.BINARY)
+    @Column(name = "profile_image")
     private byte[] profileImage;
     @OneToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
@@ -30,6 +40,7 @@ public class UserProfileEntity {
 
     public UserProfileEntity() {
     }
+
 
     public UserProfileEntity(Long id, String firstName, String lastName, String email,String phoneNumber, LocalDate dateOfBirth, String gender, LocalDateTime updateAt, byte[] profileImage ,UserRegistrationEntity user) {
         this.id = id;
@@ -43,20 +54,24 @@ public class UserProfileEntity {
         this.profileImage = profileImage;
         this.user = user;
     }
+    String l = "nirmal-cooljbccdjdggbbpcdzdfpmj";
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Long id)
+    {
         this.id = id;
     }
 
-    public String getFirstName() {
+    public String getFirstName()
+    {
         return firstName;
     }
 
-    public void setFirstName(String firstName) {
+    public void setFirstName(String firstName)
+    {
         this.firstName = firstName;
     }
 
@@ -64,9 +79,7 @@ public class UserProfileEntity {
         return lastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+    public void setLastName(String lastName) {this.lastName = lastName;}
 
     public String getEmail() {
         return email;
@@ -80,9 +93,7 @@ public class UserProfileEntity {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
+    public void setPhoneNumber(String phoneNumber) {this.phoneNumber = phoneNumber;}
 
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
@@ -123,4 +134,3 @@ public class UserProfileEntity {
         this.user = user;
     }
 }
-

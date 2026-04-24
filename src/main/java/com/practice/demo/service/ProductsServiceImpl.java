@@ -2,7 +2,6 @@ package com.practice.demo.service;
 
 import com.practice.demo.entity.ProductsEntity;
 import com.practice.demo.repository.ProductsRepository;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 
 import org.springframework.data.domain.Pageable;
@@ -26,7 +25,6 @@ public class ProductsServiceImpl implements ProductService{
     }
 
     @Override
-    @Cacheable(value = "products", key = "'all'")
     public List<ProductsEntity> allProducts() {
         return productsRepository.findAll();
     }

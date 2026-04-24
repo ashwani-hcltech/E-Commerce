@@ -27,7 +27,7 @@ public class OrderServiceImpl implements OrderService {
                     new OrderItemDto(
                             item.getProduct().getId(),
                             item.getProduct().getImageUrl(),
-                            item.getProduct().getName(), // product name, not image again
+                            item.getProduct().getName(),
                             item.getProduct().getPrice(),
                             item.getQuantity(),
                             item.getProduct().getPrice() * item.getQuantity()
@@ -40,7 +40,7 @@ public class OrderServiceImpl implements OrderService {
 
             return new OrderDetailDto(
                     order.getId(),
-                    order.getUser().getEmail(),  // fixed: get email from UserRegistrationEntity
+                    order.getUser().getEmail(),
                     order.getOrderDate(),
                     totalAmount,
                     items

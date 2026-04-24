@@ -4,6 +4,7 @@ import com.practice.demo.dto.ShippingAddressRequest;
 import com.practice.demo.service.ShippingAddressService;
 import com.practice.demo.utility.ApiResponse;
 import com.practice.demo.utility.ShippingAddressResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,6 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/user/api/v1/shipping-address")
+@SecurityRequirement(name = "bearerAuth")
 public class ShippingAddressController {
 
     private final ShippingAddressService addressService;
