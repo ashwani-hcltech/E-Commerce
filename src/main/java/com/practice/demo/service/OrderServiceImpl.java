@@ -26,8 +26,8 @@ public class OrderServiceImpl implements OrderService {
             List<OrderItemDto> items = order.getItems().stream().map(item ->
                     new OrderItemDto(
                             item.getProduct().getId(),
-                            item.getProduct().getImageUrl(),
                             item.getProduct().getName(),
+                            item.getProduct().getImageUrl(),
                             item.getProduct().getPrice(),
                             item.getQuantity(),
                             item.getProduct().getPrice() * item.getQuantity()
