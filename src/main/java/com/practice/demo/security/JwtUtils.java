@@ -39,16 +39,6 @@ public class JwtUtils {
                 .compact();
     }
 
-    public String extractUsername(String token) {
-
-        return extractAllClaims(token).getSubject();
-    }
-
-    public Date extractExpiration(String token) {
-
-        return extractAllClaims(token).getExpiration();
-    }
-
     public Claims extractAllClaims(String token) {
         try {
             return Jwts.parserBuilder()
@@ -62,6 +52,17 @@ public class JwtUtils {
             throw e;
         }
     }
+
+    public String extractUsername(String token) {
+
+        return extractAllClaims(token).getSubject();
+    }
+
+    public Date extractExpiration(String token) {
+
+        return extractAllClaims(token).getExpiration();
+    }
+
 
     public boolean validateToken(String token, UserDetails userDetails) {
         String username = extractUsername(token);
